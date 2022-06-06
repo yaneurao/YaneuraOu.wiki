@@ -27,3 +27,11 @@ USIプロトコル : http://shogidokoro.starfree.jp/usi.html
     - Windows専用。
     - GUIつきなので使いやすい。
     - 並列自己対局の機能などが備わっている。
+
+## 対局サーバー
+
+- floodgate : http://wdoor.c.u-tokyo.ac.jp/shogi/floodgate.html
+  - 対局サーバー。
+  - Rubyで書かれていて、ソースコードが公開されているのでローカルでこのサーバーを立ち上げることも可能。
+  - CSAプロトコルが用いられていて、USI対応エンジンをこの対局サーバーに参加させるには、その変換を行うアダプターが必要になる。
+    - 将棋所、ShogiGUIか、[usiToCsa.rb](大会に参加する時の設定#usiToCsa.rb)を使うと良い。👉 [大会に参加する時の設定](大会に参加する時の設定)
