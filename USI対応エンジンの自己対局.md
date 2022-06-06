@@ -6,6 +6,12 @@ USIプロトコル : http://shogidokoro.starfree.jp/usi.html
 
 このUSIプロトコル対応の対局サーバー、対局スクリプトは多数公開されています。
 
+# USI-Xについて
+
+また、USI-XというUSIっぽい(将棋以外でも使える)対局プロトコルでの対局に対応しているものもあります。
+
+対局ゲーム標準通信プロトコルの提案 : https://yaneuraou.yaneu.com/2022/06/07/standard-communication-protocol-for-games/
+
 ## 対局スクリプト
 
 - engine_invoker : https://github.com/yaneurao/YaneuraOu/blob/master/script/engine_invoker5.py
@@ -14,6 +20,7 @@ USIプロトコル : http://shogidokoro.starfree.jp/usi.html
     - いまどきPython 2.7とかインストールしたくないと思うので、そういう人はDocker環境内でPython2を動かして使うべし。
   - Windows専用。
   - 並列自己対局の機能などが備わっている。
+  - USI-X対応。(指し手の合法性をチェックしていないので)
   - 気が向いたら作り直す。
 
 - Ayane : https://github.com/yaneurao/Ayane
