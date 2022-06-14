@@ -20,6 +20,14 @@ AWS EC2を借りて起動します。
 
 ⚠ コマンドプロンプトは、保存したpemファイルのある場所で開いてください。
 
+## sshコマンドを使う時にUNPROTECTED PRIVATE KEY FILEと出たら
+
+- Linuxならパーミッションを600に変更。
+- Windowsならそのファイルにアクセス可能なユーザーを自分だけに変更する。
+
+💡 参考 : SSHでUNPROTECTED PRIVATE KEY FILEと言われたら : https://note.affi-sapo-sv.com/ssh-unprotected-key.php
+
+
 ## VSCode + SSH Remote
 
 VSCode + SSH Remoteを用いて、ソースコードや評価関数ファイルなどを転送します。
