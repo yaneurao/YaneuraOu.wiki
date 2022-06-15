@@ -2,7 +2,9 @@
 
 Windows環境 + 将棋所で使う場合について書いています。他の環境で使う場合も、参考になると思います。
 
-🚧 やねうら王チームの勉強会の動画をのちほどアップします。
+🌈 やねうら王チームの勉強会の動画
+
+[![AWSでやねうら王を動かす手順を動画で解説](https://img.youtube.com/vi/Qiv4pqVA-is/0.jpg)](https://www.youtube.com/watch?v=Qiv4pqVA-is)
 
 ## AWS EC2起動
 
