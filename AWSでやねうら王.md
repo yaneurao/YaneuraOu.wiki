@@ -59,6 +59,12 @@ ssh -i "保存したpemファイルの名前.pem" ubuntu@【ここにIPアドレ
 
 ⚠ この .batファイルと同じフォルダに .pemファイルが存在している必要があります。
 
+また初回接続時には、sshコマンドが「知らないホストだけどいいかな？」みたいな確認のメッセージが出てきて面倒なので、このチェックを省略するオプションをつけておいたほうが運用が楽でしょう。これは、以下のように「-o StrictHostKeyChecking=no」と書きます。
+
+```aws-engine.bat
+ssh -i "保存したpemファイルの名前.pem" -o StrictHostKeyChecking=no ubuntu@【ここにIPアドレス】 ./YaneuraOu-by-gcc
+```
+
 ## 将棋所でエンジンとして登録します
 
 上で作成した.batファイルは、将棋所からエンジンとして登録できます。
