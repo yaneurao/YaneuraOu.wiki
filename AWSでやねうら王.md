@@ -61,8 +61,10 @@ ssh -i "保存したpemファイルの名前.pem" ubuntu@【ここにIPアドレ
 
 また初回接続時には、sshコマンドが「知らないホストだけどいいかな？」みたいな確認のメッセージが出てきて面倒なので、このチェックを省略するオプションをつけておいたほうが運用が楽でしょう。これは、以下のように「-o StrictHostKeyChecking=no」と書きます。
 
+あと、一定時間データのやりとりがない場合、ssh接続は自動的に切断されてしまうので、15秒おきに応答の確認をすることで接続を維持するために「-o ServerAliveInterval=15」もつけておくと良いでしょう。
+
 ```aws-engine.bat
-ssh -i "保存したpemファイルの名前.pem" -o StrictHostKeyChecking=no ubuntu@【ここにIPアドレス】 ./YaneuraOu-by-gcc
+ssh -i "保存したpemファイルの名前.pem" -o StrictHostKeyChecking=no  -o ServerAliveInterval=15 ubuntu@【ここにIPアドレス】 ./YaneuraOu-by-gcc
 ```
 
 ## 将棋所でエンジンとして登録します
