@@ -60,3 +60,13 @@
 
 やねうら王関連の質問は、以下のブログ記事のコメント欄にお願いします。
 https://yaneuraou.yaneu.com/2022/05/19/yaneuraou-question-box/
+
+
+# やねうら王プロジェクトを支援する
+
+[![やねうら王プロジェクトを支援する](https://github.com/yaneurao/YaneuraOu/blob/master/docs/yaneuraou-sponsors-banner.png "支援バナー")](https://github.com/sponsors/yaneurao)
+
+- GitHub Sponsors : https://github.com/sponsors/yaneurao
+- FANBOX : https://yaneurao.fanbox.cc/
+
+やねうら王プロジェクトに支援すると、開発版のやねうら王(Windows/macOS)、評価関数ファイル、最新定跡ファイルなどのダウンロードURLが書かれたニュースレターが受け取れます。
