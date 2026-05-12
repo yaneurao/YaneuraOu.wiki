@@ -156,7 +156,7 @@ dlshogiのビルド手順を書いておきます。
 ## ふかうら王のビルド
 
     sudo apt-get update
-    sudo apt-get -y install build-essential clang lld libopenblas-dev unzip zip
+    sudo apt-get -y install build-essential clang lld unzip zip
     git clone https://github.com/yaneurao/YaneuraOu
 
     # make
