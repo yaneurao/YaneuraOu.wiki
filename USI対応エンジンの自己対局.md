@@ -2,7 +2,7 @@
 
 やねうら王/ふかうら王を始めとして、現代の多くの将棋の思考エンジンはUSIプロトコルを採用しています。
 
-USIプロトコル : http://shogidokoro.starfree.jp/usi.html
+USIプロトコル : https://shogidokoro2.stars.ne.jp/usi.html
 
 このUSIプロトコル対応の対局サーバー、対局スクリプトは多数公開されています。
 
@@ -15,9 +15,9 @@ USIプロトコル : http://shogidokoro.starfree.jp/usi.html
 ## 対局スクリプト
 
 - engine_invoker : https://github.com/yaneurao/YaneuraOu/blob/master/tools/script/engine_invoker5.py
-  - やねうら王で用いている対局スクリプト。
+  - 旧自己対局スクリプト。現在のエンジンで動かす場合は、オプションや時間設定の互換性を確認する必要があります。
   - ずいぶん昔に書いたものなのでPython2で書かれている。
-    - いまどきPython 2.7とかインストールしたくないと思うので、そういう人はDocker環境内でPython2を動かして使うべし。
+    - Python 3ではそのまま動作しません。またWindows専用APIを使うため、通常のLinux用DockerコンテナにPython 2を入れるだけでは動きません。
   - Windows専用。
   - 並列自己対局の機能などが備わっている。
   - USI-X対応。(指し手の合法性をチェックしていないので)
@@ -37,8 +37,8 @@ USIプロトコル : http://shogidokoro.starfree.jp/usi.html
 
 ## 対局サーバー
 
-- floodgate : http://wdoor.c.u-tokyo.ac.jp/shogi/floodgate.html
+- floodgate : https://wdoor.c.u-tokyo.ac.jp/shogi/
   - 対局サーバー。
   - Rubyで書かれていて、ソースコードが公開されているのでローカルでこのサーバーを立ち上げることも可能。
   - CSAプロトコルが用いられていて、USI対応エンジンをこの対局サーバーに参加させるには、その変換を行うアダプターが必要になる。
-    - 将棋所、ShogiGUIか、[usiToCsa.rb](大会に参加する時の設定#usiToCsa.rb)を使うと良い。👉 [大会に参加する時の設定](大会に参加する時の設定)
+    - 将棋所、ShogiGUIか、[usiToCsa.rb](大会に参加する時の設定#usitocsarb)を使うと良い。👉 [大会に参加する時の設定](大会に参加する時の設定)
