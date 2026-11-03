@@ -1,209 +1,84 @@
-# vast.aiでふかうら王を動かす手順についてです
+# vast.aiでふかうら王を動かす
 
-Windows環境 + 将棋所で使う場合について書いています。他の環境で使う場合も、参考になると思います。
-
-🌈 やねうら王チームの勉強会の動画
-
-[![vast.aiでふかうら王を動かす手順を動画で解説](https://img.youtube.com/vi/Qiv4pqVA-is/0.jpg)](https://www.youtube.com/watch?v=Qiv4pqVA-is)
+Windowsの将棋所から、Vast.ai上のLinux版ふかうら王をSSH経由で使う手順です。画面名や料金は変わるため、[公式Quickstart](https://docs.vast.ai/guides/get-started/quickstart)も確認してください。
 
 ## vast.aiとは
 
-個人間でGPUを貸し借りできるサービスです。AWSで借りるより1/5ぐらいの費用で済みます。
+GPUを借りられるマーケットプレイスです。価格はホストや時期によって異なり、GPU使用料に加えてストレージ・通信の料金がかかります。料金は[公式Pricing](https://docs.vast.ai/guides/instances/pricing)と実際の見積もりで確認します。
 
-https://vast.ai/
+大会中に中断されたくない場合はOn-demandを選びます。Interruptibleは途中で停止する場合があります。On-demandでもホストの障害・通信断などはあり得るので、事前に接続と対局を確認してください。
 
-## インスタンスの種類
+## アカウントとSSH鍵の準備
 
-オンデマンド(On-demand)とインタラプティブル(Interruptible)と二種類あります。
+1. [Vast.ai](https://vast.ai/)でアカウントと支払い方法を準備し、利用予定に足りる残高を用意します。自動チャージの設定も確認してください。
+2. WindowsのPowerShellなどで`ssh-keygen -t ed25519`を実行し、SSH鍵を作ります。
+3. 作成された`id_ed25519.pub`の内容をVast.aiのSSH鍵設定に登録します。秘密鍵の`id_ed25519`は登録・公開しません。
 
-前者はAWSのオンデマンドインスタンス、後者はスポットインスタンスに対応します。
+詳しくは[公式SSH Connection](https://docs.vast.ai/guides/instances/connect/ssh)と[Windows SSH Guide](https://docs.vast.ai/guides/instances/connect/windows-guide)を参照してください。鍵のパスは、以下では`%USERPROFILE%\.ssh\id_ed25519`とします。
 
-つまり、後者は誰かがそれより高い価格で借りようとすると使用中であっても中断されてしまいます。
+## イメージとインスタンスの選択
 
-今回は、中断されては困るのでオンデマンドで借ります。
+TensorRT版は、エンジンとCUDA・TensorRTの組み合わせを合わせる必要があります。古い`22.12-py3`イメージや「Max CUDAが12以上」という条件を現行版にそのまま流用しないでください。
 
-## インスタンスの借り方について
+Linux版の環境は、リポジトリの[Dockerfile.fukauraou-tensorrt](https://github.com/yaneurao/YaneuraOu/blob/master/tools/docker/Dockerfile.fukauraou-tensorrt)を基準にします。現在のベースイメージは`nvcr.io/nvidia/tensorrt:26.05-py3`です。ビルド対象の版のDockerfileでタグを確認し、そのイメージに対応するドライバーを持つホストを選びます。
 
-まずアカウントを作成して、vast.aiのトップから「On Demand Pricing」をクリックして、左のメニューの「Billings」のところから$10ほどチャージします。前払いでチャージする方式です。これなら使いすぎることはなくて良いですね。
+Vast.aiのテンプレートでは、使用するイメージとSSHで接続できる起動モードを選びます。GPUだけでなく、割り当てCPU・RAM・ディスク容量・通信速度も確認してください。詳細は[公式Templates](https://docs.vast.ai/guides/instances/choosing/templates)を参照します。
 
-大会では、試合中に支払いが足りなくてチャージしようと思ったらクレジットカードの決済ができなくて(カード会社のセキュリティが働いて)、試合が続行できなくなることがあるので、大会の時は前日までにがっつりチャージしておいた方がいいかも知れませんね。
+GPU料金の概算は「時間単価×使用時間」です。例えば30日間なら720時間ですが、ここにストレージ・通信の料金や為替換算が加わります。以前の固定価格・円換算の例ではなく、契約時の表示を使って見積もってください。
 
-## SSH keyの作成
+## SSHで接続する
 
-SSH keyを作成します。詳しくは、「SSH keyの作成」などでググってください。
+インスタンスが起動したら、管理画面のConnectからSSHコマンドを取得します。ホスト名・ユーザー名・ポートはインスタンスごとに異なるので、画面の指定を使ってください。
 
-いまでしたら、WSLが使えるなら、WSLのssh-keygenを使うのが一番簡単だと思います。
-
-[【WSL環境】sshを作成してgithubにアクセスするまでの道のり](https://qiita.com/uta3chame/items/ae1291191122d75de718)
-
-ssh-keygenを使うと、以下の2つのファイルができると思います。
-
-    id_rsa
-    id_rsa.pub
-
-前者がプライベートキーです。これは、外部サイトに決して貼り付けたりしないでください。sshで接続する時に用います。
-
-後者はパブリックキー(公開キー)です。これは、外部サイトに貼り付けたりして使います。
-
-## パブリックキーの登録
-
-vast.aiのトップから「On Demand Pricing」をクリックして、画面左のメニュー(?)にある「Account」をクリックします。
-
-画面右側に「Change SSH Key」と書いてあるので、ここに公開キー(id_rsa.pub)を貼り付けます。
-
-id_rsa.pubをテキストエディタ(メモ帳でも可)で開いて、ここにコピペします。
-
-## インスタンスを借りるまで
-
-借りたいGPUを選んで、「RENT」ボタンを押すと借りられます。
-
-…が、その前に、この時に起動するイメージを「Instance Configuration」のところから選んでおきます。
-
-「Template Slot」を「SELECT」します。
-
-「Version tag to use:」の下にある
-「Enter full docker image/tag name for docker pull」のところに
-
-    nvcr.io/nvidia/tensorrt:22.12-py3
-
-と記入。
-
-・「Launch Mode:」は「Run Interactive shell server , SSH」にチェック(デフォルト)
-
-・「Identification」の「Template Name :」「FukauraOu」と書くなどあとでイメージを識別しやすい名前を書く。
-
-・「Description:」のところにはメモ書き用。
-
-「SELECT & SAVE」ボタンを押して保存。
-
-## 借りてみる
-
-「Instance Configuration」のところで「Image:FukauraOu」と、さきほど編集したイメージが選択されていることを確認する。
-
-「1x RTX 4090」、「$0.379/h」などと価格が書いてある。「1x」はGPUが1基ついてるという意味。「8x」なら8基ついてる。
-
-💡 「$0.1/h」だと1時間15円程度。1ヶ月で15000円程度。「$4/h」だと1ヶ月40万円程度。使いすぎ注意。
-
-⚠ Max CUDAが 12.0以上のものを借りる。Max CUDA 11はTensorRT等のバージョンが異なりビルドできないことがある。
-
-## インスタンスの起動を待つ
-
-左のメニューの「Instances」をクリック。
-
-いま借りたインスタンスが表示されています。
-
-起動したら、「LOADING」と書いてあったボタンが「>_ CONNECT」に変わります。このボタンをクリックすると、接続先の情報が表示されます。
-
-Direct ssh connect:
-> ssh -p 40172 root@47.203.161.59 -L 8080:localhost:8080
-のように書いてあるはずです。この「-p」のあとがport番号、「root@」のあとの数値がIPアドレスです。
-
-## sshで接続してみます。
-
-コマンドプロンプトから。
-
-> ssh -p 40172 root@47.203.161.59 -L 8080:localhost:8080 -i id_rsa 
-
-のように、末尾に「-i id_rsa」を指定します。
-
-⚠ コマンドプロンプトは、保存したid_rsaファイルのある場所で開いてください。
-
-💡 sshコマンドは、Windows 10 RS4(1803)以降、もしくはWindows 11ならば最初から使える状態になっています。
-
-
-## sshコマンドを使う時にUNPROTECTED PRIVATE KEY FILEと出たら
-
-秘密鍵のアクセス権限設定に余計なものが付いていると起きる現象です。
-（例: 「`NT AUTHORITY\Authenticated Users` : そのコンピュータにログイン出来る人全部」から読み取り可能な場所に秘密鍵ファイルを配置している）
-
-LinuxでSSHを使う場合も、SSH鍵のパーミッションとかが他の一般ユーザーから読み取り可能だったり不適切だと起きるエラーです。
-
-Windowsの場合、Cドライブ直下に掘った、アクセス権限を弄っていない（`NT AUTHORITY\Authenticated Users` からのアクセスが許可されている）作業用フォルダを使っていて、そこに秘密鍵を置こうととした時などに起きやすいです。
-
-- Linuxならパーミッションを600に変更。
-- Windowsならそのファイルにアクセス可能なユーザーを自分だけに変更する。
-    - 解決しない時　👉 ユーザーフォルダ (`C:\Users\%USERNAME%\`) の下であれば、変なこと（ユーザーフォルダに他ユーザーからのアクセス権限を追加してしまっている、など）をしていなければ、標準ではそのユーザー(+SYSTEM+Administrators)でしかアクセスできない権限設定になっているので、ユーザーフォルダの下にSSH秘密鍵を格納するためのフォルダを作成して入れるのがお勧め。
-
-💡 参考 : SSHでUNPROTECTED PRIVATE KEY FILEと言われたら : https://note.affi-sapo-sv.com/ssh-unprotected-key.php
-
-
-## VSCode + SSH Remote
-
-VSCode + SSH Remoteを用いて、ソースコードや評価関数ファイルなどを転送します。
-
-このへんはAWSを使う時と同様なので詳しくはそちらをご覧ください。
-
-- [AWSでやねうら王](AWSでやねうら王)
-
-## dlshogiのビルド
-
-dlshogiのビルド手順を書いておきます。
-
-    sudo apt-get update
-    sudo apt-get install libboost-all-dev -y
-
-    # make
-    mkdir workspace
-    cd ~/workspace
-    git clone https://github.com/TadaoYamaoka/DeepLearningShogi.git
-    cd ~/workspace/DeepLearningShogi/usi
-    make
-
-    # 実行
-    cd ~/workspace/DeepLearningShogi/usi/bin
-    ./usi
-
-## ふかうら王のビルド
-
-    sudo apt-get update
-    sudo apt-get -y install build-essential clang lld unzip zip
-    git clone https://github.com/yaneurao/YaneuraOu
-
-    # make
-    cd YaneuraOu/source
-    make clean YANEURAOU_EDITION=YANEURAOU_ENGINE_DEEP_TENSOR_RT_UBUNTU
-    make -j8 tournament COMPILER=clang++ YANEURAOU_EDITION=YANEURAOU_ENGINE_DEEP_TENSOR_RT_UBUNTU ENGINE_NAME="FukauraOu" TARGET_CPU=AVX2
-    cp ./YaneuraOu-by-gcc ~
-    cd ~
-
-    # 実行
-    ./YaneuraOu-by-gcc
-    usi
-
-## engineの.batファイルを作成します。
-
-例えば、vast-engine.bat というファイルを新規に作成して、以下の内容にします。(port番号と接続先IPはCONNECTボタンを押した時の情報に変更してください)
-
-```vast-engine.bat
-ssh -p 40172 root@47.203.161.59 -L 8080:localhost:8080 -i id_rsa 
- ./YaneuraOu-by-gcc
+```bat
+ssh -p 【ポート】 -i "%USERPROFILE%\.ssh\id_ed25519" 【ユーザー】@【接続先】
 ```
 
-⚠ この .batファイルと同じフォルダに id_rsa ファイルが存在している必要があります。
+最初は手動で接続し、表示されるホスト鍵を確認します。秘密鍵のアクセス権限でエラーになる場合は、[AWSでやねうら王](AWSでやねうら王#sshコマンドを使う時にunprotected-private-key-fileと出たら)の説明も参考にしてください。
 
-また初回接続時には、sshコマンドが「知らないホストだけどいいかな？」みたいな確認のメッセージが出てきて面倒なので、このチェックを省略するオプションをつけておいたほうが運用が楽でしょう。これは、以下のように「-o StrictHostKeyChecking=no」と書きます。
+ファイル転送にはSCPやVS Code Remote - SSHなどを使えます。GUIからエンジンを登録する前に、対話型SSHで動作を確認します。
 
-```vast-engine.bat
-ssh -p 40172 root@47.203.161.59 -L 8080:localhost:8080 -o StrictHostKeyChecking=no -i id_rsa ./YaneuraOu-by-gcc
+## ふかうら王のビルドと配置
+
+以下は上記のTensorRT開発用イメージ内でビルドする例です。rootの場合は`sudo`を省き、一般ユーザーでは必要に応じて付けてください。
+
+```sh
+apt-get update
+apt-get install -y build-essential clang lld git python3
+cd ~
+git clone https://github.com/yaneurao/YaneuraOu.git
+cd ~/YaneuraOu/source
+make clean YANEURAOU_EDITION=YANEURAOU_ENGINE_DEEP_TENSOR_RT_UBUNTU
+make -j8 tournament COMPILER=clang++ YANEURAOU_EDITION=YANEURAOU_ENGINE_DEEP_TENSOR_RT_UBUNTU TARGET_CPU=AVX2 ENGINE_NAME=FukauraOu
+cp ./YaneuraOu-by-gcc ~/
+mkdir -p ~/eval
 ```
 
-id_rsaを他のフォルダに配置する場合は、以下のようにダブルクォートで囲みます。
+`TARGET_CPU`はホストのCPUに合わせます。モデルを`~/eval/model.onnx`へ転送し、ホームフォルダで`./YaneuraOu-by-gcc`を起動します。
 
-```vast-engine.bat
-ssh -p 40172 root@47.203.161.59 -L 8080:localhost:8080 -o StrictHostKeyChecking=no -i "C:\Users\yaneurao\id_rsa" ./YaneuraOu-by-gcc
+```text
+usi
+setoption name ModelArchitecture value dlshogi-WCSC28
+isready
+bench 64 1 1000 default movetime
+quit
 ```
 
-id_rsaは信頼できるフォルダ(Cドライブのユーザーフォルダなど)に配置しないと接続に失敗するので注意してください。
+`ModelArchitecture`は配布モデルの指定に合わせます。入玉特徴量つきモデルなら`dlshogi-WCSC35`です。GPUやモデルの設定は[ふかうら王のお勧めエンジン設定](ふかうら王のお勧めエンジン設定)、ビルドの詳細は[ふかうら王のビルド手順](ふかうら王のビルド手順#ubuntuでふかうら王)を参照してください。
 
-## 将棋所でエンジンとして登録します
+## 将棋所に登録する
 
-上で作成した.batファイルは、将棋所からエンジンとして登録できます。
+Windows側に`vast-engine.bat`を作り、次を記入します。SSHコマンドとリモートのエンジン名は**同じ行**に書きます。
 
+```bat
+@echo off
+ssh -p 【ポート】 -i "%USERPROFILE%\.ssh\id_ed25519" -o ServerAliveInterval=15 【ユーザー】@【接続先】 ./YaneuraOu-by-gcc
+```
 
-## インスタンスの終了
+手動接続と同じアカウント・秘密鍵を使い、リモートのホームフォルダに実行ファイルと`eval/`を配置した想定です。将棋所でこの`.bat`をエンジンとして登録し、読み込み・通常対局・停止まで確認してください。USIは標準入出力を使うため、Web画面用の`-L 8080:localhost:8080`などのポート転送は不要です。
 
-利用が終了したら、Instancesのところからインスタンスを確認してゴミ箱ボタンを押しましょう。そのあと本当に消すのか確認のダイアログが出てくるので「AGREE」(同意)をクリックして、インスタンスが表示されなくなったら削除されています。(以降、料金はかかりません)
+## 終了と料金の確認
 
-## vast.ai利用上の注意事項
+必要なモデルやログを手元へ保存してから、使わないインスタンスをDestroyします。Stopはデータを残す操作で、停止中もストレージ料金が発生します。別途作成したボリュームなども利用状況を確認してください。操作とデータ削除の違いは[公式Managing Instances](https://docs.vast.ai/guides/instances/manage-instances)を参照します。
 
-使い終わったら、インスタンスが終了していること必ず確認するようにしましょう。
+以前の操作画面を説明した[勉強会動画](https://www.youtube.com/watch?v=Qiv4pqVA-is)もありますが、イメージのバージョンや料金・画面名は本ページと公式資料を優先してください。
