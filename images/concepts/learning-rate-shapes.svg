@@ -1,0 +1,702 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg role="img" aria-labelledby="concept-title concept-desc" xmlns:xlink="http://www.w3.org/1999/xlink" width="908.39952pt" height="526.79952pt" viewBox="0 0 908.39952 526.79952" xmlns="http://www.w3.org/2000/svg" version="1.1"><title id="concept-title">学習率スケジュールの模式図</title><desc id="concept-desc">Step、Exponential、Cosine、WarmupとCosineの4例。縦は相対学習率、横は学習の進行であり、具体的な推奨設定ではない。</desc>
+ <title>学習率スケジュールの模式図</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>学習率スケジュールの模式図</dc:title>
+    <dc:date>2026-11-03T21:37:22.038090</dc:date>
+    <dc:description>Step、Exponential、Cosine、WarmupとCosineの4例。縦は相対学習率、横は学習の進行であり、具体的な推奨設定ではない。</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 526.79952
+L 908.39952 526.79952
+L 908.39952 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 66.855625 236.89976
+L 441.551948 236.89976
+L 441.551948 73.16048
+L 66.855625 73.16048
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 66.855625 236.89976
+L 66.855625 73.16048
+" clip-path="url(#p8fbc283369)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="m693ee655d8" d="M 0 0
+L 0 3.5
+" style="stroke: #52647a; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m693ee655d8" x="66.855625" y="236.89976" style="fill: #52647a; stroke: #52647a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #52647a" x="66.855625" y="254.45976" transform="rotate(-0 66.855625 254.45976)">0.0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 254.203786 236.89976
+L 254.203786 73.16048
+" clip-path="url(#p8fbc283369)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m693ee655d8" x="254.203786" y="236.89976" style="fill: #52647a; stroke: #52647a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #52647a" x="254.203786" y="254.45976" transform="rotate(-0 254.203786 254.45976)">0.5</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 441.551948 236.89976
+L 441.551948 73.16048
+" clip-path="url(#p8fbc283369)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m693ee655d8" x="441.551948" y="236.89976" style="fill: #52647a; stroke: #52647a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #52647a" x="441.551948" y="254.45976" transform="rotate(-0 441.551948 254.45976)">1.0</text>
+     </g>
+    </g>
+    <g id="text_4">
+     <text style="font-size: 14px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #162b43" x="254.203786" y="272.21976" transform="rotate(-0 254.203786 272.21976)">学習の進行</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_7">
+      <path d="M 66.855625 236.89976
+L 441.551948 236.89976
+" clip-path="url(#p8fbc283369)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <defs>
+       <path id="mb6c26c4fa6" d="M 0 0
+L -3.5 0
+" style="stroke: #52647a; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mb6c26c4fa6" x="66.855625" y="236.89976" style="fill: #52647a; stroke: #52647a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK JP'; text-anchor: end; fill: #52647a" x="59.855625" y="242.17976" transform="rotate(-0 59.855625 242.17976)">0.0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_9">
+      <path d="M 66.855625 163.801867
+L 441.551948 163.801867
+" clip-path="url(#p8fbc283369)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#mb6c26c4fa6" x="66.855625" y="163.801867" style="fill: #52647a; stroke: #52647a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK JP'; text-anchor: end; fill: #52647a" x="59.855625" y="169.081867" transform="rotate(-0 59.855625 169.081867)">0.5</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_11">
+      <path d="M 66.855625 90.703974
+L 441.551948 90.703974
+" clip-path="url(#p8fbc283369)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#mb6c26c4fa6" x="66.855625" y="90.703974" style="fill: #52647a; stroke: #52647a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK JP'; text-anchor: end; fill: #52647a" x="59.855625" y="95.983974" transform="rotate(-0 59.855625 95.983974)">1.0</text>
+     </g>
+    </g>
+    <g id="text_8">
+     <text style="font-size: 14px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #162b43" x="37.52" y="155.03012" transform="rotate(-90 37.52 155.03012)">相対学習率</text>
+    </g>
+   </g>
+   <g id="line2d_13">
+    <path d="M 66.855625 90.703974
+L 197.062597 90.703974
+L 197.999338 171.111656
+L 328.20631 171.111656
+L 329.143051 213.508434
+L 441.551948 213.508434
+L 441.551948 213.508434
+" clip-path="url(#p8fbc283369)" style="fill: none; stroke: #2463a4; stroke-width: 3; stroke-linecap: square"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 66.855625 236.89976
+L 66.855625 73.16048
+" style="fill: none; stroke: #a7b7c8; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 66.855625 236.89976
+L 441.551948 236.89976
+" style="fill: none; stroke: #a7b7c8; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 17px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #162b43" x="254.203786" y="67.16048" transform="rotate(-0 254.203786 67.16048)">Step：一定区間ごとに下げる</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_5">
+    <path d="M 500.175385 236.89976
+L 874.871707 236.89976
+L 874.871707 73.16048
+L 500.175385 73.16048
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_4">
+     <g id="line2d_14">
+      <path d="M 500.175385 236.89976
+L 500.175385 73.16048
+" clip-path="url(#p99b707659e)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#m693ee655d8" x="500.175385" y="236.89976" style="fill: #52647a; stroke: #52647a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #52647a" x="500.175385" y="254.45976" transform="rotate(-0 500.175385 254.45976)">0.0</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_16">
+      <path d="M 687.523546 236.89976
+L 687.523546 73.16048
+" clip-path="url(#p99b707659e)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_17">
+      <g>
+       <use xlink:href="#m693ee655d8" x="687.523546" y="236.89976" style="fill: #52647a; stroke: #52647a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #52647a" x="687.523546" y="254.45976" transform="rotate(-0 687.523546 254.45976)">0.5</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_18">
+      <path d="M 874.871707 236.89976
+L 874.871707 73.16048
+" clip-path="url(#p99b707659e)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_19">
+      <g>
+       <use xlink:href="#m693ee655d8" x="874.871707" y="236.89976" style="fill: #52647a; stroke: #52647a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #52647a" x="874.871707" y="254.45976" transform="rotate(-0 874.871707 254.45976)">1.0</text>
+     </g>
+    </g>
+    <g id="text_13">
+     <text style="font-size: 14px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #162b43" x="687.523546" y="272.21976" transform="rotate(-0 687.523546 272.21976)">学習の進行</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_4">
+     <g id="line2d_20">
+      <path d="M 500.175385 236.89976
+L 874.871707 236.89976
+" clip-path="url(#p99b707659e)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_21">
+      <g>
+       <use xlink:href="#mb6c26c4fa6" x="500.175385" y="236.89976" style="fill: #52647a; stroke: #52647a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK JP'; text-anchor: end; fill: #52647a" x="493.175385" y="242.17976" transform="rotate(-0 493.175385 242.17976)">0.0</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_22">
+      <path d="M 500.175385 163.801867
+L 874.871707 163.801867
+" clip-path="url(#p99b707659e)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_23">
+      <g>
+       <use xlink:href="#mb6c26c4fa6" x="500.175385" y="163.801867" style="fill: #52647a; stroke: #52647a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_15">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK JP'; text-anchor: end; fill: #52647a" x="493.175385" y="169.081867" transform="rotate(-0 493.175385 169.081867)">0.5</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_24">
+      <path d="M 500.175385 90.703974
+L 874.871707 90.703974
+" clip-path="url(#p99b707659e)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_25">
+      <g>
+       <use xlink:href="#mb6c26c4fa6" x="500.175385" y="90.703974" style="fill: #52647a; stroke: #52647a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_16">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK JP'; text-anchor: end; fill: #52647a" x="493.175385" y="95.983974" transform="rotate(-0 493.175385 95.983974)">1.0</text>
+     </g>
+    </g>
+    <g id="text_17">
+     <text style="font-size: 14px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #162b43" x="470.83976" y="155.03012" transform="rotate(-90 470.83976 155.03012)">相対学習率</text>
+    </g>
+   </g>
+   <g id="line2d_26">
+    <path d="M 500.175385 90.703974
+L 506.732571 98.181257
+L 513.289756 105.276109
+L 519.846942 112.00809
+L 526.404128 118.395759
+L 532.961313 124.456727
+L 539.518499 130.207702
+L 546.075685 135.66454
+L 552.63287 140.842284
+L 559.190056 145.755209
+L 565.747241 150.416859
+L 573.241168 155.453231
+L 580.735094 160.196307
+L 588.229021 164.663169
+L 595.722947 168.8699
+L 603.216874 172.831651
+L 610.7108 176.562687
+L 619.141467 180.501025
+L 627.572135 184.182299
+L 636.002802 187.623288
+L 644.433469 190.839676
+L 653.800877 194.167817
+L 663.168285 197.255478
+L 672.535693 200.120036
+L 682.839842 203.032569
+L 693.143991 205.714463
+L 704.384881 208.398545
+L 715.62577 210.851611
+L 727.803401 213.271423
+L 739.981031 215.46644
+L 753.095403 217.602816
+L 767.146515 219.656062
+L 782.134368 221.605972
+L 798.058961 223.436739
+L 814.920296 225.136905
+L 832.718371 226.699158
+L 851.453187 228.120021
+L 872.061485 229.455474
+L 874.871707 229.6211
+L 874.871707 229.6211
+" clip-path="url(#p99b707659e)" style="fill: none; stroke: #2463a4; stroke-width: 3; stroke-linecap: square"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 500.175385 236.89976
+L 500.175385 73.16048
+" style="fill: none; stroke: #a7b7c8; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 500.175385 236.89976
+L 874.871707 236.89976
+" style="fill: none; stroke: #a7b7c8; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 17px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #162b43" x="687.523546" y="67.16048" transform="rotate(-0 687.523546 67.16048)">Exponential：連続的に減衰</text>
+   </g>
+  </g>
+  <g id="axes_3">
+   <g id="patch_8">
+    <path d="M 66.855625 464.59952
+L 441.551948 464.59952
+L 441.551948 300.86024
+L 66.855625 300.86024
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_5">
+    <g id="xtick_7">
+     <g id="line2d_27">
+      <path d="M 66.855625 464.59952
+L 66.855625 300.86024
+" clip-path="url(#p200b4e245f)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_28">
+      <g>
+       <use xlink:href="#m693ee655d8" x="66.855625" y="464.59952" style="fill: #52647a; stroke: #52647a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_19">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #52647a" x="66.855625" y="482.15952" transform="rotate(-0 66.855625 482.15952)">0.0</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_29">
+      <path d="M 254.203786 464.59952
+L 254.203786 300.86024
+" clip-path="url(#p200b4e245f)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_30">
+      <g>
+       <use xlink:href="#m693ee655d8" x="254.203786" y="464.59952" style="fill: #52647a; stroke: #52647a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_20">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #52647a" x="254.203786" y="482.15952" transform="rotate(-0 254.203786 482.15952)">0.5</text>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_31">
+      <path d="M 441.551948 464.59952
+L 441.551948 300.86024
+" clip-path="url(#p200b4e245f)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_32">
+      <g>
+       <use xlink:href="#m693ee655d8" x="441.551948" y="464.59952" style="fill: #52647a; stroke: #52647a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_21">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #52647a" x="441.551948" y="482.15952" transform="rotate(-0 441.551948 482.15952)">1.0</text>
+     </g>
+    </g>
+    <g id="text_22">
+     <text style="font-size: 14px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #162b43" x="254.203786" y="499.91952" transform="rotate(-0 254.203786 499.91952)">学習の進行</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_6">
+    <g id="ytick_7">
+     <g id="line2d_33">
+      <path d="M 66.855625 464.59952
+L 441.551948 464.59952
+" clip-path="url(#p200b4e245f)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_34">
+      <g>
+       <use xlink:href="#mb6c26c4fa6" x="66.855625" y="464.59952" style="fill: #52647a; stroke: #52647a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_23">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK JP'; text-anchor: end; fill: #52647a" x="59.855625" y="469.87952" transform="rotate(-0 59.855625 469.87952)">0.0</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_35">
+      <path d="M 66.855625 391.501627
+L 441.551948 391.501627
+" clip-path="url(#p200b4e245f)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_36">
+      <g>
+       <use xlink:href="#mb6c26c4fa6" x="66.855625" y="391.501627" style="fill: #52647a; stroke: #52647a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_24">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK JP'; text-anchor: end; fill: #52647a" x="59.855625" y="396.781627" transform="rotate(-0 59.855625 396.781627)">0.5</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_37">
+      <path d="M 66.855625 318.403734
+L 441.551948 318.403734
+" clip-path="url(#p200b4e245f)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_38">
+      <g>
+       <use xlink:href="#mb6c26c4fa6" x="66.855625" y="318.403734" style="fill: #52647a; stroke: #52647a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_25">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK JP'; text-anchor: end; fill: #52647a" x="59.855625" y="323.683734" transform="rotate(-0 59.855625 323.683734)">1.0</text>
+     </g>
+    </g>
+    <g id="text_26">
+     <text style="font-size: 14px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #162b43" x="37.52" y="382.72988" transform="rotate(-90 37.52 382.72988)">相対学習率</text>
+    </g>
+   </g>
+   <g id="line2d_39">
+    <path d="M 66.855625 318.403734
+L 73.412811 318.514178
+L 79.969996 318.845176
+L 86.527182 319.395727
+L 93.084368 320.164168
+L 99.641553 321.148177
+L 106.198739 322.344781
+L 112.755925 323.750363
+L 119.31311 325.360676
+L 126.807037 327.445455
+L 134.300963 329.783035
+L 141.79489 332.36419
+L 149.288816 335.178733
+L 156.782742 338.215557
+L 165.21341 341.882723
+L 173.644077 345.797706
+L 183.011485 350.414517
+L 192.378893 355.284642
+L 202.683042 360.898483
+L 213.923932 367.281526
+L 227.038303 374.99603
+L 243.899637 385.194276
+L 284.179492 409.680334
+L 297.293863 417.339893
+L 308.534753 423.660253
+L 318.838902 429.204489
+L 328.20631 434.001706
+L 337.573718 438.536895
+L 346.004385 442.371386
+L 354.435053 445.951813
+L 361.928979 448.90664
+L 369.422905 451.634916
+L 376.916832 454.125873
+L 384.410758 456.36968
+L 391.904685 458.357483
+L 398.46187 459.880615
+L 405.019056 461.197118
+L 411.576242 462.303015
+L 418.133427 463.194964
+L 424.690613 463.87027
+L 431.247799 464.326892
+L 437.804984 464.563451
+L 441.551948 464.59952
+L 441.551948 464.59952
+" clip-path="url(#p200b4e245f)" style="fill: none; stroke: #2463a4; stroke-width: 3; stroke-linecap: square"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 66.855625 464.59952
+L 66.855625 300.86024
+" style="fill: none; stroke: #a7b7c8; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 66.855625 464.59952
+L 441.551948 464.59952
+" style="fill: none; stroke: #a7b7c8; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 17px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #162b43" x="254.203786" y="294.86024" transform="rotate(-0 254.203786 294.86024)">Cosine：滑らかに下げる</text>
+   </g>
+  </g>
+  <g id="axes_4">
+   <g id="patch_11">
+    <path d="M 500.175385 464.59952
+L 874.871707 464.59952
+L 874.871707 300.86024
+L 500.175385 300.86024
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_7">
+    <g id="xtick_10">
+     <g id="line2d_40">
+      <path d="M 500.175385 464.59952
+L 500.175385 300.86024
+" clip-path="url(#pdb34653cca)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_41">
+      <g>
+       <use xlink:href="#m693ee655d8" x="500.175385" y="464.59952" style="fill: #52647a; stroke: #52647a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_28">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #52647a" x="500.175385" y="482.15952" transform="rotate(-0 500.175385 482.15952)">0.0</text>
+     </g>
+    </g>
+    <g id="xtick_11">
+     <g id="line2d_42">
+      <path d="M 687.523546 464.59952
+L 687.523546 300.86024
+" clip-path="url(#pdb34653cca)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_43">
+      <g>
+       <use xlink:href="#m693ee655d8" x="687.523546" y="464.59952" style="fill: #52647a; stroke: #52647a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_29">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #52647a" x="687.523546" y="482.15952" transform="rotate(-0 687.523546 482.15952)">0.5</text>
+     </g>
+    </g>
+    <g id="xtick_12">
+     <g id="line2d_44">
+      <path d="M 874.871707 464.59952
+L 874.871707 300.86024
+" clip-path="url(#pdb34653cca)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_45">
+      <g>
+       <use xlink:href="#m693ee655d8" x="874.871707" y="464.59952" style="fill: #52647a; stroke: #52647a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_30">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #52647a" x="874.871707" y="482.15952" transform="rotate(-0 874.871707 482.15952)">1.0</text>
+     </g>
+    </g>
+    <g id="text_31">
+     <text style="font-size: 14px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #162b43" x="687.523546" y="499.91952" transform="rotate(-0 687.523546 499.91952)">学習の進行</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_8">
+    <g id="ytick_10">
+     <g id="line2d_46">
+      <path d="M 500.175385 464.59952
+L 874.871707 464.59952
+" clip-path="url(#pdb34653cca)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_47">
+      <g>
+       <use xlink:href="#mb6c26c4fa6" x="500.175385" y="464.59952" style="fill: #52647a; stroke: #52647a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_32">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK JP'; text-anchor: end; fill: #52647a" x="493.175385" y="469.87952" transform="rotate(-0 493.175385 469.87952)">0.0</text>
+     </g>
+    </g>
+    <g id="ytick_11">
+     <g id="line2d_48">
+      <path d="M 500.175385 391.501627
+L 874.871707 391.501627
+" clip-path="url(#pdb34653cca)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_49">
+      <g>
+       <use xlink:href="#mb6c26c4fa6" x="500.175385" y="391.501627" style="fill: #52647a; stroke: #52647a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_33">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK JP'; text-anchor: end; fill: #52647a" x="493.175385" y="396.781627" transform="rotate(-0 493.175385 396.781627)">0.5</text>
+     </g>
+    </g>
+    <g id="ytick_12">
+     <g id="line2d_50">
+      <path d="M 500.175385 318.403734
+L 874.871707 318.403734
+" clip-path="url(#pdb34653cca)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_51">
+      <g>
+       <use xlink:href="#mb6c26c4fa6" x="500.175385" y="318.403734" style="fill: #52647a; stroke: #52647a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_34">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK JP'; text-anchor: end; fill: #52647a" x="493.175385" y="323.683734" transform="rotate(-0 493.175385 323.683734)">1.0</text>
+     </g>
+    </g>
+    <g id="text_35">
+     <text style="font-size: 14px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #162b43" x="470.83976" y="382.72988" transform="rotate(-90 470.83976 382.72988)">相対学習率</text>
+    </g>
+   </g>
+   <g id="line2d_52">
+    <path d="M 500.175385 452.903857
+L 556.379833 318.403734
+L 562.000278 318.516042
+L 567.620723 318.852618
+L 573.241168 319.412431
+L 578.861613 320.193758
+L 584.482058 321.194199
+L 590.102502 322.410681
+L 595.722947 323.839465
+L 601.343392 325.47616
+L 606.963837 327.315738
+L 613.521023 329.710758
+L 620.078208 332.36419
+L 626.635394 335.264935
+L 633.192579 338.400864
+L 640.686506 342.255895
+L 648.180432 346.37989
+L 655.674359 350.750324
+L 664.105026 355.931865
+L 673.472434 361.975853
+L 683.776583 368.913136
+L 695.954214 377.406585
+L 712.815548 389.475618
+L 738.10755 407.579242
+L 750.28518 416.00829
+L 760.589329 422.869439
+L 769.956737 428.827691
+L 778.387404 433.919236
+L 785.881331 438.199982
+L 793.375257 442.225679
+L 800.869184 445.974339
+L 807.426369 449.011024
+L 813.983555 451.807204
+L 820.540741 454.351185
+L 827.097926 456.632327
+L 832.718371 458.371131
+L 838.338816 459.90446
+L 843.959261 461.227601
+L 849.579706 462.336489
+L 855.200151 463.227715
+L 860.820595 463.898543
+L 866.44104 464.346909
+L 872.061485 464.571438
+L 874.871707 464.59952
+L 874.871707 464.59952
+" clip-path="url(#pdb34653cca)" style="fill: none; stroke: #2463a4; stroke-width: 3; stroke-linecap: square"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 500.175385 464.59952
+L 500.175385 300.86024
+" style="fill: none; stroke: #a7b7c8; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 500.175385 464.59952
+L 874.871707 464.59952
+" style="fill: none; stroke: #a7b7c8; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_36">
+    <text style="font-size: 17px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #162b43" x="687.523546" y="294.86024" transform="rotate(-0 687.523546 294.86024)">Warmup ＋ Cosine：初めに上げる</text>
+   </g>
+  </g>
+  <g id="text_37">
+   <text style="font-size: 21px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #162b43" x="454.19976" y="43.68" transform="rotate(-0 454.19976 43.68)">学習率スケジュールの形の例（設定値・実測値ではありません）</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p8fbc283369">
+   <rect x="66.855625" y="73.16048" width="374.696323" height="163.73928"/>
+  </clipPath>
+  <clipPath id="p99b707659e">
+   <rect x="500.175385" y="73.16048" width="374.696322" height="163.73928"/>
+  </clipPath>
+  <clipPath id="p200b4e245f">
+   <rect x="66.855625" y="300.86024" width="374.696323" height="163.73928"/>
+  </clipPath>
+  <clipPath id="pdb34653cca">
+   <rect x="500.175385" y="300.86024" width="374.696322" height="163.73928"/>
+  </clipPath>
+ </defs>
+</svg>
