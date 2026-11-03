@@ -11,7 +11,7 @@
 |やねうら王/ふかうら王のエンジンオプションについて | [思考エンジンオプション](思考エンジンオプション)|入門~中級|
 |やねうら王詰将棋エンジンについて| [やねうら王詰将棋エンジン](やねうら王詰将棋エンジン)|入門~中級|
 |やねうら王のよくある質問|[よくある質問](よくある質問)|初級~中級|
-|やねうら王のソースコードのルールについて|[CONTRIBUTING.md](../CONTRIBUTING.md)|開発者向け|
+|やねうら王のソースコードのルールについて|[CONTRIBUTING.md](https://github.com/yaneurao/YaneuraOu/blob/master/.github/CONTRIBUTING.md)|開発者向け|
 |やねうら王の隠し機能 | [隠し機能](隠し機能)|中級~上級|
 |やねうら王の定跡を作る | [定跡の作成](定跡の作成)|中級~上級|
 |やねうら王のUSI拡張コマンドについて | [USI拡張コマンド](USI拡張コマンド)|開発者向け|
@@ -67,7 +67,7 @@ https://yaneuraou.yaneu.com/2022/05/19/yaneuraou-question-box/
 
 # やねうら王プロジェクトを支援する
 
-[![やねうら王プロジェクトを支援する](https://github.com/yaneurao/YaneuraOu/blob/master/docs/yaneuraou-sponsors-banner.png "支援バナー")](https://github.com/sponsors/yaneurao)
+[![やねうら王プロジェクトを支援する](https://github.com/yaneurao/YaneuraOu/blob/master/tools/images/yaneuraou-sponsors-banner640x360.png "支援バナー")](https://github.com/sponsors/yaneurao)
 
 - GitHub Sponsors : https://github.com/sponsors/yaneurao
 - FANBOX : https://yaneurao.fanbox.cc/

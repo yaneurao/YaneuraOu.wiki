@@ -14,7 +14,7 @@ USIプロトコル : http://shogidokoro.starfree.jp/usi.html
 
 ## 対局スクリプト
 
-- engine_invoker : https://github.com/yaneurao/YaneuraOu/blob/master/script/engine_invoker5.py
+- engine_invoker : https://github.com/yaneurao/YaneuraOu/blob/master/tools/script/engine_invoker5.py
   - やねうら王で用いている対局スクリプト。
   - ずいぶん昔に書いたものなのでPython2で書かれている。
     - いまどきPython 2.7とかインストールしたくないと思うので、そういう人はDocker環境内でPython2を動かして使うべし。
