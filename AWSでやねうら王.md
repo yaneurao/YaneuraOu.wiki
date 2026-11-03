@@ -6,6 +6,19 @@ Windows環境 + 将棋所で使う場合について書いています。他の�
 
 [![AWSでやねうら王を動かす手順を動画で解説](https://img.youtube.com/vi/Qiv4pqVA-is/0.jpg)](https://www.youtube.com/watch?v=Qiv4pqVA-is)
 
+**手元のPCとEC2の関係**
+
+操作画面は手元に残し、重い探索をEC2で行います。
+
+```mermaid
+flowchart TB
+  gui["手元のWindows<br/>将棋所"] <-->|"USIの標準入出力"| bat["aws-engine.bat<br/>SSHを起動"]
+  bat <-->|"SSH接続"| engine["EC2のUbuntu<br/>やねうら王"]
+  eval["EC2上のevalフォルダ"] --> engine
+```
+
+評価関数は手元のPCだけでなく、エンジンを実行するEC2側にも配置します。
+
 ## AWS EC2起動
 
 AWS EC2を借りて起動します。

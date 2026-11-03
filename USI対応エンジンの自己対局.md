@@ -12,6 +12,20 @@ USIプロトコル : https://shogidokoro2.stars.ne.jp/usi.html
 
 対局ゲーム標準通信プロトコルの提案 : https://yaneuraou.yaneu.com/2022/06/07/standard-communication-protocol-for-games/
 
+**自己対局で誰が進行を管理するか**
+
+対局プログラムが盤面と手番を管理し、それぞれのエンジンへ局面を送ります。
+
+```mermaid
+flowchart TB
+  manager["対局プログラム<br/>局面・手番を管理<br/>時間・勝敗を判定"] -->|"position・go"| first["先手のエンジン"]
+  manager -->|"position・go"| second["後手のエンジン"]
+  first -->|"bestmove"| manager
+  second -->|"bestmove"| manager
+```
+
+エンジン同士を直接つなぐのではなく、対局プログラムを介して交互に指させます。
+
 ## 対局スクリプト
 
 - engine_invoker : https://github.com/yaneurao/YaneuraOu/blob/master/tools/script/engine_invoker5.py

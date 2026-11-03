@@ -14,6 +14,27 @@
 
 ⚠ ここで紹介するコマンドは、思考エンジン(やねうら王)をGUIから用いるのではなく、直接思考エンジンをWindowsのエクスプローラーから実行して使う時や、他のプログラムから思考エンジンを呼び出して使う時に用いるコマンドです。GUIから任意のコマンドを送れる場合は利用できますが、通常の設定画面にはこれらの操作は表示されません。
 
+**通常のUSIのやりとり**
+
+拡張コマンドを使う前に、起動・準備・探索の基本的な順序を押さえます。
+
+```mermaid
+sequenceDiagram
+  participant G as GUI・呼び出し元
+  participant E as 思考エンジン
+  G->>E: usi
+  E-->>G: id・option一覧・usiok
+  G->>E: setoption name ... value ...
+  G->>E: isready
+  E-->>G: readyok
+  G->>E: position startpos moves ...
+  G->>E: go ...
+  E-->>G: info ...（探索情報）
+  E-->>G: bestmove ...（探索終了）
+```
+
+通常対局の探索は非同期です。呼び出し元は`bestmove`を受け取ってから、その結果を使って次の操作へ進みます。
+
 ## setoption簡略表現
 
 USIでは、エンジンオプションをsetoptionというコマンドで設定します。

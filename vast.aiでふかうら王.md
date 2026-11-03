@@ -2,6 +2,20 @@
 
 Windowsの将棋所から、Vast.ai上のLinux版ふかうら王をSSH経由で使う手順です。画面名や料金は変わるため、[公式Quickstart](https://docs.vast.ai/guides/get-started/quickstart)も確認してください。
 
+**どこで何を動かすか**
+
+手元の将棋所からSSH越しに、Vast.ai上のふかうら王を呼び出します。
+
+```mermaid
+flowchart TB
+  gui["手元のWindows<br/>将棋所"] <-->|"USIの標準入出力"| bat["vast-engine.bat"]
+  bat <-->|"SSH接続"| engine["Vast.aiのLinux<br/>ふかうら王の探索"]
+  engine <-->|"モデルの推論"| gpu["借りたGPU"]
+  model["Vast.ai上のeval/model.onnx"] --> gpu
+```
+
+図のGPUとのやりとりは、エンジン内の推論バックエンドが行います。GUIからGPUへ直接接続する設定は不要です。
+
 ## vast.aiとは
 
 GPUを借りられるマーケットプレイスです。価格はホストや時期によって異なり、GPU使用料に加えてストレージ・通信の料金がかかります。料金は[公式Pricing](https://docs.vast.ai/guides/instances/pricing)と実際の見積もりで確認します。
